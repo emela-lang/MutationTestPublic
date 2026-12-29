@@ -1,0 +1,1014 @@
+[
+  {
+    "sha": "86a7c17e2528f545330ccce1f73b91f65419e8e3",
+    "shard": {
+      "crate": "emela-cli",
+      "k": 4,
+      "n": 9,
+      "size": 16,
+      "digest": "71bb202d3c7a78a8001a77b97e5bfd43b4e75dd8079421637b59c7900351a493"
+    },
+    "cpus": 4,
+    "started": 1798585747.572,
+    "elapsed_s": 411.98,
+    "counts": {
+      "caught": 11,
+      "missed": 2,
+      "timeout": 0,
+      "unviable": 3
+    },
+    "baseline_s": 144.279,
+    "build_s": 89.832,
+    "test_s": 177.773
+  },
+  {
+    "sha": "86a7c17e2528f545330ccce1f73b91f65419e8e3",
+    "shard": {
+      "crate": "emela-codegen-c",
+      "k": 18,
+      "n": 36,
+      "size": 16,
+      "digest": "984a1d99515b8c5d86a2c0ce53cd7ec937cd5f4f1f85e42d2c0d5f1c1ff8cc84"
+    },
+    "cpus": 4,
+    "started": 1798585744.187,
+    "elapsed_s": 664.185,
+    "counts": {
+      "caught": 11,
+      "missed": 3,
+      "timeout": 0,
+      "unviable": 2
+    },
+    "baseline_s": 128.25,
+    "build_s": 79.645,
+    "test_s": 456.168
+  },
+  {
+    "sha": "86a7c17e2528f545330ccce1f73b91f65419e8e3",
+    "shard": {
+      "crate": "emela-codegen-js",
+      "k": 21,
+      "n": 42,
+      "size": 16,
+      "digest": "8d9509f874ab0db1f34e87a1f4f01d43fb6a5fb8ed0f8b2fa971ea08c4021727"
+    },
+    "cpus": 4,
+    "started": 1798585964.516,
+    "elapsed_s": 219.696,
+    "counts": {
+      "caught": 11,
+      "missed": 4,
+      "timeout": 1,
+      "unviable": 0
+    },
+    "baseline_s": 44.02,
+    "build_s": 69.483,
+    "test_s": 106.053
+  },
+  {
+    "sha": "86a7c17e2528f545330ccce1f73b91f65419e8e3",
+    "shard": {
+      "crate": "emela-codegen-wasm",
+      "k": 75,
+      "n": 151,
+      "size": 16,
+      "digest": "38e6ee874aa7b617c15a0ec6bf35590e7df64b1df1b329f0c4a568cc001c64a8"
+    },
+    "cpus": 4,
+    "started": 1798585745.363,
+    "elapsed_s": 193.986,
+    "counts": {
+      "caught": 16,
+      "missed": 0,
+      "timeout": 0,
+      "unviable": 0
+    },
+    "baseline_s": 81.863,
+    "build_s": 94.87,
+    "test_s": 16.976
+  },
+  {
+    "sha": "86a7c17e2528f545330ccce1f73b91f65419e8e3",
+    "shard": {
+      "crate": "emela-core",
+      "k": 176,
+      "n": 353,
+      "size": 16,
+      "digest": "1c0fca1dd5c97565a49ee97c904ec45cb8221c7db279d35fa685685b76e950ba"
+    },
+    "cpus": 4,
+    "started": 1798586178.219,
+    "elapsed_s": 510.353,
+    "counts": {
+      "caught": 12,
+      "missed": 4,
+      "timeout": 0,
+      "unviable": 0
+    },
+    "baseline_s": 54.4,
+    "build_s": 313.574,
+    "test_s": 141.924
+  },
+  {
+    "sha": "86a7c17e2528f545330ccce1f73b91f65419e8e3",
+    "shard": {
+      "crate": "emela-driver",
+      "k": 104,
+      "n": 208,
+      "size": 16,
+      "digest": "49a831af492b8dad9ed30adfe90e056b0630a0917c8d1ff360d5a4f4ce45581e"
+    },
+    "cpus": 4,
+    "started": 1798585747.976,
+    "elapsed_s": 1038.494,
+    "counts": {
+      "caught": 10,
+      "missed": 2,
+      "timeout": 0,
+      "unviable": 4
+    },
+    "baseline_s": 234.797,
+    "build_s": 308.142,
+    "test_s": 495.222
+  },
+  {
+    "sha": "86a7c17e2528f545330ccce1f73b91f65419e8e3",
+    "shard": {
+      "crate": "emela-fmt",
+      "k": 0,
+      "n": 6,
+      "size": 100,
+      "digest": "bfa1734ca7def6cd384700710ba061908fabc5c82345b6dbc7fb34d962bc0fa7"
+    },
+    "cpus": 4,
+    "started": 1798571521.605,
+    "elapsed_s": 525.574,
+    "counts": {
+      "caught": 77,
+      "missed": 14,
+      "timeout": 0,
+      "unviable": 9
+    },
+    "baseline_s": 34.84,
+    "build_s": 306.094,
+    "test_s": 184.324
+  },
+  {
+    "sha": "86a7c17e2528f545330ccce1f73b91f65419e8e3",
+    "shard": {
+      "crate": "emela-fmt",
+      "k": 1,
+      "n": 6,
+      "size": 100,
+      "digest": "ab8b13c445693044232821948d6bdbeb1ffb414d21588025894e307771a96de5"
+    },
+    "cpus": 4,
+    "started": 1798571519.459,
+    "elapsed_s": 415.085,
+    "counts": {
+      "caught": 76,
+      "missed": 13,
+      "timeout": 0,
+      "unviable": 11
+    },
+    "baseline_s": 28.492,
+    "build_s": 246.215,
+    "test_s": 139.925
+  },
+  {
+    "sha": "86a7c17e2528f545330ccce1f73b91f65419e8e3",
+    "shard": {
+      "crate": "emela-fmt",
+      "k": 2,
+      "n": 6,
+      "size": 100,
+      "digest": "237f7a9e708d32b9716fd986f8100e969c1a1fed912cc619cb16d1d42b42db99"
+    },
+    "cpus": 4,
+    "started": 1798574477.47,
+    "elapsed_s": 330.623,
+    "counts": {
+      "caught": 77,
+      "missed": 8,
+      "timeout": 0,
+      "unviable": 15
+    },
+    "baseline_s": 24.085,
+    "build_s": 213.581,
+    "test_s": 92.606
+  },
+  {
+    "sha": "86a7c17e2528f545330ccce1f73b91f65419e8e3",
+    "shard": {
+      "crate": "emela-fmt",
+      "k": 3,
+      "n": 6,
+      "size": 100,
+      "digest": "aa6ba48d084e5e789ea9b3f1545a68ea42b647a6a5b5e4353000e41424bb5c37"
+    },
+    "cpus": 4,
+    "started": 1798578912.011,
+    "elapsed_s": 412.501,
+    "counts": {
+      "caught": 70,
+      "missed": 13,
+      "timeout": 0,
+      "unviable": 17
+    },
+    "baseline_s": 27.742,
+    "build_s": 232.098,
+    "test_s": 152.386
+  },
+  {
+    "sha": "86a7c17e2528f545330ccce1f73b91f65419e8e3",
+    "shard": {
+      "crate": "emela-fmt",
+      "k": 4,
+      "n": 6,
+      "size": 99,
+      "digest": "8407d5242145fbe4f8c183780f91c773d1823f6a20ccc449d151693797710e96"
+    },
+    "cpus": 4,
+    "started": 1798581266.106,
+    "elapsed_s": 362.278,
+    "counts": {
+      "caught": 69,
+      "missed": 16,
+      "timeout": 0,
+      "unviable": 14
+    },
+    "baseline_s": 23.591,
+    "build_s": 211.822,
+    "test_s": 126.534
+  },
+  {
+    "sha": "86a7c17e2528f545330ccce1f73b91f65419e8e3",
+    "shard": {
+      "crate": "emela-fmt",
+      "k": 5,
+      "n": 6,
+      "size": 99,
+      "digest": "422cd656747a6ea49f7d2dfb5865b01faa76d57a0b2d36c146a1d02963b4126d"
+    },
+    "cpus": 4,
+    "started": 1798583581.03,
+    "elapsed_s": 483.987,
+    "counts": {
+      "caught": 78,
+      "missed": 11,
+      "timeout": 0,
+      "unviable": 10
+    },
+    "baseline_s": 33.825,
+    "build_s": 291.601,
+    "test_s": 158.248
+  },
+  {
+    "sha": "86a7c17e2528f545330ccce1f73b91f65419e8e3",
+    "shard": {
+      "crate": "emela-lir",
+      "k": 96,
+      "n": 193,
+      "size": 16,
+      "digest": "c794f3eb74d460dd40dfb1af7101a659c9d1ad648f9dfe9d959068ce6ea78e9f"
+    },
+    "cpus": 4,
+    "started": 1798586427.403,
+    "elapsed_s": 518.741,
+    "counts": {
+      "caught": 9,
+      "missed": 2,
+      "timeout": 1,
+      "unviable": 4
+    },
+    "baseline_s": 87.642,
+    "build_s": 256.09,
+    "test_s": 174.509
+  },
+  {
+    "sha": "86a7c17e2528f545330ccce1f73b91f65419e8e3",
+    "shard": {
+      "crate": "emela-lsp",
+      "k": 12,
+      "n": 24,
+      "size": 16,
+      "digest": "acf7157bbcdd6b163d6e8102476f8f2566aefafacc526cd9d752dd357252e449"
+    },
+    "cpus": 4,
+    "started": 1798586714.3,
+    "elapsed_s": 322.456,
+    "counts": {
+      "caught": 13,
+      "missed": 1,
+      "timeout": 0,
+      "unviable": 2
+    },
+    "baseline_s": 97.991,
+    "build_s": 166.228,
+    "test_s": 58.13
+  },
+  {
+    "sha": "86a7c17e2528f545330ccce1f73b91f65419e8e3",
+    "shard": {
+      "crate": "emela-pome",
+      "k": 21,
+      "n": 42,
+      "size": 16,
+      "digest": "1651451e5ed4ab95022775ce62df00adefeebd58831fb9879e6841979e93b109"
+    },
+    "cpus": 4,
+    "started": 1798586806.991,
+    "elapsed_s": 130.625,
+    "counts": {
+      "caught": 11,
+      "missed": 2,
+      "timeout": 0,
+      "unviable": 3
+    },
+    "baseline_s": 32.306,
+    "build_s": 93.722,
+    "test_s": 4.478
+  },
+  {
+    "sha": "86a7c17e2528f545330ccce1f73b91f65419e8e3",
+    "shard": {
+      "crate": "emela-resolve",
+      "k": 0,
+      "n": 12,
+      "size": 112,
+      "digest": "e489ff909e12fa6ac43ea8a289c866f9cc779024ccb6803b6ae20c025acd05b5"
+    },
+    "cpus": 4,
+    "started": 1798572480.69,
+    "elapsed_s": 710.676,
+    "counts": {
+      "caught": 70,
+      "missed": 18,
+      "timeout": 1,
+      "unviable": 23
+    },
+    "baseline_s": 22.989,
+    "build_s": 549.666,
+    "test_s": 137.599
+  },
+  {
+    "sha": "86a7c17e2528f545330ccce1f73b91f65419e8e3",
+    "shard": {
+      "crate": "emela-resolve",
+      "k": 1,
+      "n": 12,
+      "size": 112,
+      "digest": "46c3b3629b09b62c3b04d7ed2329277fe882c61f9358ce57f667f304118f5473"
+    },
+    "cpus": 4,
+    "started": 1798572471.378,
+    "elapsed_s": 630.159,
+    "counts": {
+      "caught": 79,
+      "missed": 16,
+      "timeout": 0,
+      "unviable": 17
+    },
+    "baseline_s": 22.117,
+    "build_s": 558.614,
+    "test_s": 48.886
+  },
+  {
+    "sha": "86a7c17e2528f545330ccce1f73b91f65419e8e3",
+    "shard": {
+      "crate": "emela-resolve",
+      "k": 2,
+      "n": 12,
+      "size": 112,
+      "digest": "088acdf47b4df3b05d72da2b71dae81fdd510d55178e663fd6f5e8a021b38b6e"
+    },
+    "cpus": 4,
+    "started": 1798573226.999,
+    "elapsed_s": 561.249,
+    "counts": {
+      "caught": 71,
+      "missed": 17,
+      "timeout": 0,
+      "unviable": 24
+    },
+    "baseline_s": 20.141,
+    "build_s": 501.272,
+    "test_s": 39.292
+  },
+  {
+    "sha": "86a7c17e2528f545330ccce1f73b91f65419e8e3",
+    "shard": {
+      "crate": "emela-resolve",
+      "k": 3,
+      "n": 12,
+      "size": 112,
+      "digest": "af863d2266e0adece9781add9d5bfa6a8f0d1b9d9f0cca1da57d7e09ac42dc16"
+    },
+    "cpus": 4,
+    "started": 1798573815.238,
+    "elapsed_s": 617.98,
+    "counts": {
+      "caught": 74,
+      "missed": 22,
+      "timeout": 0,
+      "unviable": 16
+    },
+    "baseline_s": 21.292,
+    "build_s": 551.677,
+    "test_s": 44.372
+  },
+  {
+    "sha": "86a7c17e2528f545330ccce1f73b91f65419e8e3",
+    "shard": {
+      "crate": "emela-resolve",
+      "k": 4,
+      "n": 12,
+      "size": 112,
+      "digest": "a8070342ad82c0f5241823a1596901f5d89a4cd01a833f1980216f639169ddb8"
+    },
+    "cpus": 4,
+    "started": 1798574259.346,
+    "elapsed_s": 646.676,
+    "counts": {
+      "caught": 66,
+      "missed": 25,
+      "timeout": 0,
+      "unviable": 21
+    },
+    "baseline_s": 21.726,
+    "build_s": 583.816,
+    "test_s": 40.784
+  },
+  {
+    "sha": "86a7c17e2528f545330ccce1f73b91f65419e8e3",
+    "shard": {
+      "crate": "emela-resolve",
+      "k": 5,
+      "n": 12,
+      "size": 112,
+      "digest": "cc14c75e993540d0a753b7b894ec9a2e38e6aa934be8e8c692e44a20a3737a61"
+    },
+    "cpus": 4,
+    "started": 1798577188.701,
+    "elapsed_s": 763.321,
+    "counts": {
+      "caught": 75,
+      "missed": 20,
+      "timeout": 1,
+      "unviable": 16
+    },
+    "baseline_s": 23.188,
+    "build_s": 608.492,
+    "test_s": 131.12
+  },
+  {
+    "sha": "86a7c17e2528f545330ccce1f73b91f65419e8e3",
+    "shard": {
+      "crate": "emela-resolve",
+      "k": 6,
+      "n": 12,
+      "size": 112,
+      "digest": "359599daa32db6c80319328efb6c2f052601298d1d24787f6b2099e607f76bc7"
+    },
+    "cpus": 4,
+    "started": 1798578511.396,
+    "elapsed_s": 693.753,
+    "counts": {
+      "caught": 71,
+      "missed": 25,
+      "timeout": 0,
+      "unviable": 16
+    },
+    "baseline_s": 23.29,
+    "build_s": 626.86,
+    "test_s": 43.249
+  },
+  {
+    "sha": "86a7c17e2528f545330ccce1f73b91f65419e8e3",
+    "shard": {
+      "crate": "emela-resolve",
+      "k": 7,
+      "n": 12,
+      "size": 112,
+      "digest": "dee34ee0dcb08442ccb4d5b74ff4640bc1cecfb7f6be3e5ab66dcd26e8972f38"
+    },
+    "cpus": 4,
+    "started": 1798579342.657,
+    "elapsed_s": 609.282,
+    "counts": {
+      "caught": 68,
+      "missed": 28,
+      "timeout": 0,
+      "unviable": 16
+    },
+    "baseline_s": 19.532,
+    "build_s": 543.87,
+    "test_s": 45.475
+  },
+  {
+    "sha": "86a7c17e2528f545330ccce1f73b91f65419e8e3",
+    "shard": {
+      "crate": "emela-resolve",
+      "k": 8,
+      "n": 12,
+      "size": 112,
+      "digest": "5375120bf873f1348eeb7e2ba6d8f1d484948908594c7d9017deee361288e3b7"
+    },
+    "cpus": 4,
+    "started": 1798580992.875,
+    "elapsed_s": 671.829,
+    "counts": {
+      "caught": 71,
+      "missed": 24,
+      "timeout": 0,
+      "unviable": 17
+    },
+    "baseline_s": 22.099,
+    "build_s": 607.897,
+    "test_s": 41.477
+  },
+  {
+    "sha": "86a7c17e2528f545330ccce1f73b91f65419e8e3",
+    "shard": {
+      "crate": "emela-resolve",
+      "k": 9,
+      "n": 12,
+      "size": 111,
+      "digest": "3591cf63f87b8b63cc788c385e14a6608d37b87087df3c52d5f4007695bddd54"
+    },
+    "cpus": 4,
+    "started": 1798581683.732,
+    "elapsed_s": 587.932,
+    "counts": {
+      "caught": 66,
+      "missed": 20,
+      "timeout": 0,
+      "unviable": 25
+    },
+    "baseline_s": 20.976,
+    "build_s": 522.723,
+    "test_s": 43.863
+  },
+  {
+    "sha": "86a7c17e2528f545330ccce1f73b91f65419e8e3",
+    "shard": {
+      "crate": "emela-resolve",
+      "k": 10,
+      "n": 12,
+      "size": 111,
+      "digest": "46c54d9deb7d5d42208c88274f44d7631858f50318be22eb181b378087ccf9f4"
+    },
+    "cpus": 4,
+    "started": 1798582972.886,
+    "elapsed_s": 1129.298,
+    "counts": {
+      "caught": 78,
+      "missed": 16,
+      "timeout": 1,
+      "unviable": 16
+    },
+    "baseline_s": 35.243,
+    "build_s": 941.407,
+    "test_s": 151.976
+  },
+  {
+    "sha": "86a7c17e2528f545330ccce1f73b91f65419e8e3",
+    "shard": {
+      "crate": "emela-resolve",
+      "k": 11,
+      "n": 12,
+      "size": 111,
+      "digest": "52bb34e78587c20cfed149bf5635b5525bad90ee082cda1317643cfe5d8eac60"
+    },
+    "cpus": 4,
+    "started": 1798584119.666,
+    "elapsed_s": 535.251,
+    "counts": {
+      "caught": 75,
+      "missed": 14,
+      "timeout": 0,
+      "unviable": 22
+    },
+    "baseline_s": 18.975,
+    "build_s": 476.591,
+    "test_s": 39.239
+  },
+  {
+    "sha": "86a7c17e2528f545330ccce1f73b91f65419e8e3",
+    "shard": {
+      "crate": "emela-syntax",
+      "k": 0,
+      "n": 18,
+      "size": 106,
+      "digest": "a002d4cfcde67599349339668ea6dd95a1793bc51ea071aebb28fa4d7924f9df"
+    },
+    "cpus": 4,
+    "started": 1798575115.42,
+    "elapsed_s": 655.582,
+    "counts": {
+      "caught": 91,
+      "missed": 4,
+      "timeout": 0,
+      "unviable": 11
+    },
+    "baseline_s": 23.001,
+    "build_s": 527.645,
+    "test_s": 104.674
+  },
+  {
+    "sha": "86a7c17e2528f545330ccce1f73b91f65419e8e3",
+    "shard": {
+      "crate": "emela-syntax",
+      "k": 1,
+      "n": 18,
+      "size": 106,
+      "digest": "4c3d439f6ee45c2878d9eb7bc60e3e9cc604746ebd59c79195a584c17d5dbd86"
+    },
+    "cpus": 4,
+    "started": 1798572502.119,
+    "elapsed_s": 671.147,
+    "counts": {
+      "caught": 89,
+      "missed": 8,
+      "timeout": 0,
+      "unviable": 9
+    },
+    "baseline_s": 23.391,
+    "build_s": 547.752,
+    "test_s": 99.745
+  },
+  {
+    "sha": "86a7c17e2528f545330ccce1f73b91f65419e8e3",
+    "shard": {
+      "crate": "emela-syntax",
+      "k": 2,
+      "n": 18,
+      "size": 106,
+      "digest": "55dc0b614500c19a7b2b8468c92303b3142294ea2544d8db3df17ca7ef792264"
+    },
+    "cpus": 4,
+    "started": 1798573131.163,
+    "elapsed_s": 764.96,
+    "counts": {
+      "caught": 88,
+      "missed": 6,
+      "timeout": 1,
+      "unviable": 11
+    },
+    "baseline_s": 23.288,
+    "build_s": 536.858,
+    "test_s": 204.559
+  },
+  {
+    "sha": "86a7c17e2528f545330ccce1f73b91f65419e8e3",
+    "shard": {
+      "crate": "emela-syntax",
+      "k": 3,
+      "n": 18,
+      "size": 106,
+      "digest": "e53279da9de173941edbb9f0b62a0e926b86bd211ee5c3ef6fd06ee577394bb4"
+    },
+    "cpus": 4,
+    "started": 1798575127.24,
+    "elapsed_s": 971.14,
+    "counts": {
+      "caught": 81,
+      "missed": 9,
+      "timeout": 2,
+      "unviable": 14
+    },
+    "baseline_s": 30.03,
+    "build_s": 679.434,
+    "test_s": 261.153
+  },
+  {
+    "sha": "86a7c17e2528f545330ccce1f73b91f65419e8e3",
+    "shard": {
+      "crate": "emela-syntax",
+      "k": 4,
+      "n": 18,
+      "size": 106,
+      "digest": "6ebc3cde02f4c144e1df0892e58694eb4a7a4fdae571bd1b33ad0d7f8d29c308"
+    },
+    "cpus": 4,
+    "started": 1798573315.364,
+    "elapsed_s": 632.212,
+    "counts": {
+      "caught": 88,
+      "missed": 6,
+      "timeout": 0,
+      "unviable": 12
+    },
+    "baseline_s": 21.435,
+    "build_s": 476.546,
+    "test_s": 133.886
+  },
+  {
+    "sha": "86a7c17e2528f545330ccce1f73b91f65419e8e3",
+    "shard": {
+      "crate": "emela-syntax",
+      "k": 5,
+      "n": 18,
+      "size": 106,
+      "digest": "2f4c2d052026d8bd2cfc61554833fa336f917e29643430c1b57cb5a0c267f081"
+    },
+    "cpus": 4,
+    "started": 1798575793.774,
+    "elapsed_s": 882.71,
+    "counts": {
+      "caught": 85,
+      "missed": 4,
+      "timeout": 3,
+      "unviable": 14
+    },
+    "baseline_s": 22.891,
+    "build_s": 525.184,
+    "test_s": 334.321
+  },
+  {
+    "sha": "86a7c17e2528f545330ccce1f73b91f65419e8e3",
+    "shard": {
+      "crate": "emela-syntax",
+      "k": 6,
+      "n": 18,
+      "size": 106,
+      "digest": "fefa9b6a48e9f53a6547b20c3439f47ca4220de0a5f4b0ffc788b9bb910faa43"
+    },
+    "cpus": 4,
+    "started": 1798576115.588,
+    "elapsed_s": 1056.386,
+    "counts": {
+      "caught": 88,
+      "missed": 7,
+      "timeout": 4,
+      "unviable": 7
+    },
+    "baseline_s": 26.249,
+    "build_s": 625.905,
+    "test_s": 403.698
+  },
+  {
+    "sha": "86a7c17e2528f545330ccce1f73b91f65419e8e3",
+    "shard": {
+      "crate": "emela-syntax",
+      "k": 7,
+      "n": 18,
+      "size": 106,
+      "digest": "771eedcb1bd7816e67432c16d63c6f01c99df6fafc1d729b38841d4fad6dd016"
+    },
+    "cpus": 4,
+    "started": 1798576696.506,
+    "elapsed_s": 929.028,
+    "counts": {
+      "caught": 87,
+      "missed": 6,
+      "timeout": 3,
+      "unviable": 10
+    },
+    "baseline_s": 24.339,
+    "build_s": 551.695,
+    "test_s": 352.396
+  },
+  {
+    "sha": "86a7c17e2528f545330ccce1f73b91f65419e8e3",
+    "shard": {
+      "crate": "emela-syntax",
+      "k": 8,
+      "n": 18,
+      "size": 106,
+      "digest": "30002a31d315fb58e509b2fe4d6028d7dd4d9c89303b055d56db5e80dbce00f4"
+    },
+    "cpus": 4,
+    "started": 1798577645.801,
+    "elapsed_s": 843.108,
+    "counts": {
+      "caught": 91,
+      "missed": 3,
+      "timeout": 0,
+      "unviable": 12
+    },
+    "baseline_s": 32.442,
+    "build_s": 705.933,
+    "test_s": 104.344
+  },
+  {
+    "sha": "86a7c17e2528f545330ccce1f73b91f65419e8e3",
+    "shard": {
+      "crate": "emela-syntax",
+      "k": 9,
+      "n": 18,
+      "size": 106,
+      "digest": "5b8af892a50393f6f271690218b0612496b6f80005a0f4e42686cafcd44c0374"
+    },
+    "cpus": 4,
+    "started": 1798577971.762,
+    "elapsed_s": 919.63,
+    "counts": {
+      "caught": 85,
+      "missed": 5,
+      "timeout": 2,
+      "unviable": 14
+    },
+    "baseline_s": 28.132,
+    "build_s": 637.616,
+    "test_s": 252.558
+  },
+  {
+    "sha": "86a7c17e2528f545330ccce1f73b91f65419e8e3",
+    "shard": {
+      "crate": "emela-syntax",
+      "k": 10,
+      "n": 18,
+      "size": 106,
+      "digest": "2db093a87b6e4bec2bfb471714d22efefb78f6b40ed1098e3505101b05e7b317"
+    },
+    "cpus": 4,
+    "started": 1798579225.946,
+    "elapsed_s": 1072.356,
+    "counts": {
+      "caught": 87,
+      "missed": 4,
+      "timeout": 3,
+      "unviable": 12
+    },
+    "baseline_s": 31.395,
+    "build_s": 691.554,
+    "test_s": 348.998
+  },
+  {
+    "sha": "86a7c17e2528f545330ccce1f73b91f65419e8e3",
+    "shard": {
+      "crate": "emela-syntax",
+      "k": 11,
+      "n": 18,
+      "size": 105,
+      "digest": "2538541bd6e9013e4357904a7df6d55ddba7cb18e6cf68f83c6bd7e0079b22eb"
+    },
+    "cpus": 4,
+    "started": 1798579978.303,
+    "elapsed_s": 985.565,
+    "counts": {
+      "caught": 87,
+      "missed": 6,
+      "timeout": 2,
+      "unviable": 10
+    },
+    "baseline_s": 31.432,
+    "build_s": 698.815,
+    "test_s": 254.905
+  },
+  {
+    "sha": "86a7c17e2528f545330ccce1f73b91f65419e8e3",
+    "shard": {
+      "crate": "emela-syntax",
+      "k": 12,
+      "n": 18,
+      "size": 105,
+      "digest": "bb1151ebbc6175d54a828ccaab0a8be44f8a75abc781393a49af36d4788c9df6"
+    },
+    "cpus": 4,
+    "started": 1798580319.369,
+    "elapsed_s": 927.618,
+    "counts": {
+      "caught": 85,
+      "missed": 2,
+      "timeout": 2,
+      "unviable": 16
+    },
+    "baseline_s": 31.468,
+    "build_s": 659.934,
+    "test_s": 235.842
+  },
+  {
+    "sha": "86a7c17e2528f545330ccce1f73b91f65419e8e3",
+    "shard": {
+      "crate": "emela-syntax",
+      "k": 13,
+      "n": 18,
+      "size": 105,
+      "digest": "44c5c4c0606c20769560132b20ee50d28e9bd50d963ad71190f65ef3321c12cd"
+    },
+    "cpus": 4,
+    "started": 1798581651.943,
+    "elapsed_s": 1084.477,
+    "counts": {
+      "caught": 83,
+      "missed": 6,
+      "timeout": 3,
+      "unviable": 13
+    },
+    "baseline_s": 31.467,
+    "build_s": 669.51,
+    "test_s": 383.146
+  },
+  {
+    "sha": "86a7c17e2528f545330ccce1f73b91f65419e8e3",
+    "shard": {
+      "crate": "emela-syntax",
+      "k": 14,
+      "n": 18,
+      "size": 105,
+      "digest": "5df3d642076cf48a5542b9e493496c907d413ae62a7955b3c58ebc35417af5ed"
+    },
+    "cpus": 4,
+    "started": 1798582290.492,
+    "elapsed_s": 657.782,
+    "counts": {
+      "caught": 91,
+      "missed": 2,
+      "timeout": 1,
+      "unviable": 11
+    },
+    "baseline_s": 22.704,
+    "build_s": 479.529,
+    "test_s": 155.049
+  },
+  {
+    "sha": "86a7c17e2528f545330ccce1f73b91f65419e8e3",
+    "shard": {
+      "crate": "emela-syntax",
+      "k": 15,
+      "n": 18,
+      "size": 105,
+      "digest": "7d0256f8f3b5ae2cb8cdd89a37a679676724796798b45fa545aa1d93b9733e17"
+    },
+    "cpus": 4,
+    "started": 1798582758.933,
+    "elapsed_s": 801.486,
+    "counts": {
+      "caught": 87,
+      "missed": 2,
+      "timeout": 2,
+      "unviable": 14
+    },
+    "baseline_s": 22.851,
+    "build_s": 503.973,
+    "test_s": 274.404
+  },
+  {
+    "sha": "86a7c17e2528f545330ccce1f73b91f65419e8e3",
+    "shard": {
+      "crate": "emela-syntax",
+      "k": 16,
+      "n": 18,
+      "size": 105,
+      "digest": "ae6fbe31dfbd7327e57d064ccc750f2eeaac0eed1f91a07dc0bf814ca305172a"
+    },
+    "cpus": 4,
+    "started": 1798584083.579,
+    "elapsed_s": 772.24,
+    "counts": {
+      "caught": 93,
+      "missed": 2,
+      "timeout": 1,
+      "unviable": 9
+    },
+    "baseline_s": 25.76,
+    "build_s": 603.105,
+    "test_s": 142.206
+  },
+  {
+    "sha": "86a7c17e2528f545330ccce1f73b91f65419e8e3",
+    "shard": {
+      "crate": "emela-syntax",
+      "k": 17,
+      "n": 18,
+      "size": 105,
+      "digest": "9eb81efb57804df7057bbcc714b4f4ba7324579bfb40f6fb576e0669a1ed931a"
+    },
+    "cpus": 4,
+    "started": 1798584677.307,
+    "elapsed_s": 1011.239,
+    "counts": {
+      "caught": 86,
+      "missed": 4,
+      "timeout": 2,
+      "unviable": 13
+    },
+    "baseline_s": 33.801,
+    "build_s": 720.899,
+    "test_s": 256.177
+  },
+  {
+    "sha": "86a7c17e2528f545330ccce1f73b91f65419e8e3",
+    "shard": {
+      "crate": "emela-types",
+      "k": 96,
+      "n": 193,
+      "size": 16,
+      "digest": "f4f39e3aec3736ed5b44c0d54c7c57f386bdcd07cc09bc5fd9b8f61d9bb6011d"
+    },
+    "cpus": 4,
+    "started": 1798586201.995,
+    "elapsed_s": 683.004,
+    "counts": {
+      "caught": 10,
+      "missed": 3,
+      "timeout": 0,
+      "unviable": 3
+    },
+    "baseline_s": 85.455,
+    "build_s": 442.237,
+    "test_s": 154.812
+  }
+]

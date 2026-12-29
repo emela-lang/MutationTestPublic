@@ -5,6 +5,10 @@ This repository measures which changes the tests of the
 Each mutant runs against its own crate's tests. No other repository needs to install
 a runner or send a credential.
 
+The [4,000-mutant run on Emela 86a7c17e2528](results/86a7c17e2528.md) covers three complete
+crate inventories and samples ten more. It includes [per-shard timings and counts](results/86a7c17e2528.json)
+and a comparison of full and changed-line inventories.
+
 ## Run a test
 
 Open [Actions](../../actions/workflows/mutation.yml), select **Run workflow** on `main` and choose a suite.

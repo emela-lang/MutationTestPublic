@@ -15,8 +15,8 @@ Open [Actions](../../actions/workflows/mutation.yml), select **Run workflow** on
 | `frontend` | Every selected mutant in `emela-syntax`, `emela-resolve` and `emela-fmt` | 18 + 12 + 6 |
 | `other-crates` | Up to 16 mutants each from types, core, LIR, JS, C, Wasm, CLI, driver, LSP and Pome | 10 |
 
-The workflow runs only on manual dispatch. Set `parallel` to 4 (default), 8 or 12.
-The limit applies across all crates. Use 4 when other CI runs are queued.
+The workflow runs only on manual dispatch. Set `parallel` to 2, 4 (default), 8 or 12.
+The limit applies across all crates. Use 2 when other CI runs are queued.
 All jobs use standard GitHub-hosted Ubuntu 24.04 x64 machines. A new run waits for the active run.
 All checkouts disable credential persistence. The workflow asks for read-only repository contents,
 uses no custom secrets and accepts no source URL, branch or command as input.
@@ -32,6 +32,8 @@ To update the source, review and commit another full SHA from Emela's main branc
 Rust 1.101.0, cargo-mutants 27.1.0 and cargo-nextest 0.9.154 are pinned.
 Emela's own `.cargo/mutants.toml` exclusions apply. Each worker uses the existing lockfile,
 checks the unmodified crate first and tests one mutation at a time in its disposable checkout.
+The syntax and formatter regression seeds stay readable and read-only during testing.
+New failures cannot add cases to subsequent mutants in the same shard.
 Each mutant build is limited to 600 seconds. Smoke and frontend tests use a 90-second timeout.
 For syntax and resolution, each test process has a 2 GiB virtual address space limit.
 With four test threads this leaves room for the compiler and OS on the 16 GB runner.

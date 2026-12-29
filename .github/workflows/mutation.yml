@@ -12,7 +12,7 @@ on:
       parallel:
         type: choice
         description: Maximum simultaneous test jobs across the selected crates
-        options: ['4', '8', '12']
+        options: ['2', '4', '8', '12']
         default: '4'
         required: true
       previous_run:
@@ -89,7 +89,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 150
     strategy:
-      max-parallel: ${{ inputs.parallel == '12' && 12 || inputs.parallel == '8' && 8 || 4 }}
+      max-parallel: ${{ inputs.parallel == '12' && 12 || inputs.parallel == '8' && 8 || inputs.parallel == '2' && 2 || 4 }}
       fail-fast: false
       matrix: ${{ fromJSON(needs.plan.outputs.pending) }}
     steps:
@@ -129,7 +129,12 @@ jobs:
       - name: Check baseline and test the assigned mutants
         env:
           SHARD: ${{ toJSON(matrix) }}
-        run: python3 measure.py test
+        run: |
+          # Read all existing regression cases without teaching later mutants about earlier ones.
+          seeds=(source/crates/emela-syntax/proptest-regressions source/crates/emela-fmt/tests/format.proptest-regressions)
+          trap 'chmod -R u+w "${seeds[@]}"' EXIT
+          chmod -R a-w "${seeds[@]}"
+          python3 measure.py test
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: counts-${{ matrix.crate }}-${{ matrix.k }}

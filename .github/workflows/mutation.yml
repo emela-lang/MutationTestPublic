@@ -5,8 +5,8 @@ on:
     inputs:
       suite:
         type: choice
-        description: Run two mutants per crate or all mutants in the three crates
-        options: [smoke, frontend]
+        description: Smoke check, three full crates, or a sample from ten other crates
+        options: [smoke, frontend, other-crates]
         default: smoke
         required: true
       parallel:
@@ -15,6 +15,10 @@ on:
         options: ['4', '8', '12']
         default: '4'
         required: true
+      previous_run:
+        description: Optional completed run ID for this suite and Emela revision
+        type: string
+        default: ''
 
 permissions:
   contents: read
@@ -36,13 +40,31 @@ jobs:
     if: github.repository == 'emela-lang/MutationTestPublic' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: read
     outputs:
       matrix: ${{ steps.inventory.outputs.matrix }}
+      pending: ${{ steps.inventory.outputs.pending }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - run: python3 -m unittest discover -s tests -v
+      - name: Retrieve completed shards from this workflow
+        if: inputs.previous_run != ''
+        env:
+          PREVIOUS: ${{ inputs.previous_run }}
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          [[ "$PREVIOUS" =~ ^[1-9][0-9]{0,18}$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$PREVIOUS" |
+            jq -e --arg repo "$GITHUB_REPOSITORY" '
+              .status == "completed" and .event == "workflow_dispatch" and
+              .head_branch == "main" and .head_repository.full_name == $repo and
+              .path == ".github/workflows/mutation.yml"'
+          gh run download "$PREVIOUS" -R "$GITHUB_REPOSITORY" --pattern 'counts-*' --dir previous
       - uses: ./.github/actions/setup
         with:
           revision: ${{ env.EMELA_SHA }}
@@ -50,7 +72,16 @@ jobs:
         name: Enumerate and partition the selected mutants
         env:
           SUITE: ${{ inputs.suite }}
+          PREVIOUS: ${{ inputs.previous_run }}
         run: python3 measure.py plan
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: inputs.previous_run != ''
+        with:
+          name: counts-carried
+          path: carried/
+          retention-days: 1
+          if-no-files-found: error
+          overwrite: true
 
   test:
     needs: plan
@@ -60,7 +91,7 @@ jobs:
     strategy:
       max-parallel: ${{ inputs.parallel == '12' && 12 || inputs.parallel == '8' && 8 || 4 }}
       fail-fast: false
-      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+      matrix: ${{ fromJSON(needs.plan.outputs.pending) }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -68,6 +99,33 @@ jobs:
       - uses: ./.github/actions/setup
         with:
           revision: ${{ env.EMELA_SHA }}
+      - name: Install Node for JavaScript tests
+        if: contains(fromJSON('["emela-cli","emela-driver","emela-codegen-js","emela-codegen-wasm"]'), matrix.crate)
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: '26.15.1'
+          package-manager-cache: false
+      - name: Install Wasmtime for WebAssembly tests
+        if: contains(fromJSON('["emela-cli","emela-driver","emela-codegen-wasm"]'), matrix.crate)
+        run: |
+          cd "$RUNNER_TEMP"
+          tool=wasmtime-v49.0.3-x86_64-linux
+          curl -fsSL --retry 3 --max-time 150 --proto '=https' \
+            "https://github.com/bytecodealliance/wasmtime/releases/download/v49.0.3/$tool.tar.xz" -o wasmtime.tar.xz
+          echo '4001225413f208345b980525f31c4080e1873808b38d0ddc7918497340667fbb  wasmtime.tar.xz' | sha256sum --check
+          tar -xJf wasmtime.tar.xz "$tool/wasmtime"
+          "$tool/wasmtime" --version
+          echo "$RUNNER_TEMP/$tool" >> "$GITHUB_PATH"
+      - name: Check the C compiler
+        if: contains(fromJSON('["emela-cli","emela-driver","emela-codegen-c"]'), matrix.crate)
+        run: |
+          cc --version
+          echo 'EMELA_CC_ARGS=-O0' >> "$GITHUB_ENV"
+      - name: Bound memory for individual parser and resolver tests
+        if: matrix.crate == 'emela-syntax' || matrix.crate == 'emela-resolve'
+        run: |
+          prlimit --as=2147483648 --core=0 -- true
+          echo 'CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_RUNNER=prlimit --as=2147483648 --core=0 --' >> "$GITHUB_ENV"
       - name: Check baseline and test the assigned mutants
         env:
           SHARD: ${{ toJSON(matrix) }}

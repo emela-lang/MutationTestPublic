@@ -1,3 +1,5 @@
+from contextlib import redirect_stdout
+import io
 import json
 import os
 from pathlib import Path
@@ -5,8 +7,9 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
-from measure import CATEGORIES, fingerprint, reconcile, score, split
+from measure import CATEGORIES, execute, fingerprint, read_reports, reconcile, remaining, score, split
 
 
 def outcome(name, summary):
@@ -34,6 +37,32 @@ class Measurement(unittest.TestCase):
         jobs = list(split("emela-fmt", list("abcdefg"), "smoke"))
         self.assertEqual(1, len(jobs))
         self.assertEqual(fingerprint(["a", "e"]), jobs[0]["digest"])
+
+    def test_other_crates_sample_is_bounded_and_interleaved(self):
+        names = [str(i) for i in range(575)]
+        job, = split("emela-codegen-c", names, "other-crates")
+        self.assertEqual(16, job["size"])
+        self.assertEqual(fingerprint(names[18::36]), job["digest"])
+
+    def test_progress_does_not_publish_a_mutant_name(self):
+        with tempfile.TemporaryDirectory() as directory, patch("measure.subprocess.Popen") as process:
+            output = Path(directory) / "outcomes.json"
+            data = {"outcomes": [self.base, outcome("example-survivor", "MissedMutant")]}
+            output.write_text(json.dumps(data))
+            process.return_value.__enter__.return_value.wait.side_effect = [
+                subprocess.TimeoutExpired("cargo", 60), 2
+            ]
+            log = io.StringIO()
+            with redirect_stdout(log):
+                self.assertEqual(data, execute(["cargo"], output, 2))
+            self.assertIn("1/2 mutants", log.getvalue())
+            self.assertNotIn("example-survivor", log.getvalue())
+
+    def test_tool_error_fails_the_job(self):
+        with patch("measure.subprocess.Popen") as process:
+            process.return_value.__enter__.return_value.wait.return_value = 1
+            with self.assertRaises(RuntimeError):
+                execute(["cargo"], Path("outcomes.json"), 2)
 
     def test_reject_empty_and_duplicate_inventory(self):
         for names in ([], ["x", "x"]):
@@ -65,6 +94,25 @@ class Measurement(unittest.TestCase):
                         [dict(row, shard=dict(self.job, digest="other"))]):
             with self.assertRaises(ValueError):
                 reconcile([self.job], reports, "abc")
+
+    def test_resume_only_skips_matching_verified_shards(self):
+        jobs = list(split("emela-fmt", [str(i) for i in range(24)], "frontend"))
+        counts = dict(caught=2, missed=1, timeout=0, unviable=1)
+        row = dict(shard=jobs[1], sha="abc", counts=counts)
+        self.assertEqual([jobs[0], *jobs[2:]], remaining(jobs, [row], "abc"))
+        for rows in ([], [row, row], [dict(row, sha="stale")],
+                     [dict(row, shard=dict(jobs[1], digest="wrong"))],
+                     [dict(row, shard=job) for job in jobs]):
+            with self.assertRaises(ValueError):
+                remaining(jobs, rows, "abc")
+
+    def test_nested_and_new_reports_are_both_read(self):
+        with tempfile.TemporaryDirectory() as root:
+            for i, path in enumerate(["counts-carried/0", "counts-emela-lir-1"]):
+                folder = Path(root) / path
+                folder.mkdir(parents=True)
+                (folder / "result.json").write_text(json.dumps({"index": i}))
+            self.assertEqual([0, 1], sorted(r["index"] for r in read_reports(Path(root))))
 
     def test_report_uses_the_viable_denominator_and_keeps_timeouts_separate(self):
         script = Path(__file__).resolve().parents[1] / "measure.py"

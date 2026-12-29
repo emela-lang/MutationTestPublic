@@ -10,6 +10,10 @@ from collections import Counter
 from pathlib import Path
 
 PARTS = {"emela-syntax": 18, "emela-resolve": 12, "emela-fmt": 6}
+OTHER_CRATES = (
+    "emela-driver", "emela-codegen-c", "emela-cli", "emela-codegen-wasm",
+    "emela-codegen-js", "emela-core", "emela-types", "emela-lir", "emela-lsp", "emela-pome",
+)
 CATEGORIES = {
     "CaughtMutant": "caught",
     "MissedMutant": "missed",
@@ -40,6 +44,10 @@ def split(crate, names, suite):
     elif suite == "smoke":
         n = (len(names) + 1) // 2
         indexes = [0]
+    elif suite == "other-crates":
+        # Pick one interleaved shard, starting half an interval into the inventory.
+        n = (len(names) + 15) // 16
+        indexes = [n // 2]
     else:
         raise ValueError("Unknown test suite")
     for k in indexes:
@@ -50,19 +58,32 @@ def split(crate, names, suite):
 def plan():
     check_source()
     jobs = []
-    for crate in PARTS:
+    suite = os.environ["SUITE"]
+    crates = OTHER_CRATES if suite == "other-crates" else PARTS
+    for crate in crates:
         output = subprocess.check_output(
             ["cargo", "mutants", "--list", "--json", "--no-shuffle", "-p", crate],
             cwd=SOURCE,
         )
         names = [mutant["name"] for mutant in json.loads(output)]
-        shards = list(split(crate, names, os.environ["SUITE"]))
-        print(f"{crate}: {sum(s['size'] for s in shards)}/{len(names)} mutants, {len(shards)} jobs")
+        shards = list(split(crate, names, suite))
+        print(f"{crate}: {sum(s['size'] for s in shards)}/{len(names)} mutants in {len(shards)} job(s)")
         jobs.extend(shards)
     # Interleave the crates so that the last wave is not dominated by one test suite.
-    jobs.sort(key=lambda job: job["k"] / job["n"])
+    if suite == "frontend":
+        jobs.sort(key=lambda job: job["k"] / job["n"])
+    pending = jobs
+    if os.environ.get("PREVIOUS"):
+        verified = read_reports(Path("previous"))
+        pending = remaining(jobs, verified, os.environ["EMELA_SHA"])
+        for index, row in enumerate(verified):
+            directory = Path("carried") / str(index)
+            directory.mkdir(parents=True)
+            (directory / "result.json").write_text(json.dumps(row) + "\n")
+        print(f"Reusing {len(verified)} verified shards, {len(pending)} left to run")
     with open(os.environ["GITHUB_OUTPUT"], "a") as stream:
-        print("matrix=" + json.dumps({"include": jobs}, separators=(",", ":")), file=stream)
+        for key, matrix in (("matrix", jobs), ("pending", pending)):
+            print(key + "=" + json.dumps({"include": matrix}, separators=(",", ":")), file=stream)
 
 
 def score(shard, data):
@@ -88,27 +109,48 @@ def score(shard, data):
     }
 
 
+def execute(cmd, outcomes, size):
+    # The tool prints source locations to stdout. Only report counts to the public log.
+    with subprocess.Popen(cmd, cwd=SOURCE, stdout=subprocess.DEVNULL, stderr=subprocess.STDOUT) as child:
+        while True:
+            try:
+                code = child.wait(timeout=60)
+                break
+            except subprocess.TimeoutExpired:
+                try:
+                    rows = json.loads(outcomes.read_text())["outcomes"]
+                except (FileNotFoundError, json.JSONDecodeError):
+                    print("Waiting for a complete outcome snapshot", flush=True)
+                else:
+                    print(f"Completed {max(0, len(rows) - 1)}/{size} mutants", flush=True)
+    if code not in (0, 2, 3):
+        raise RuntimeError(f"Baseline or tool error (exit {code})")
+    return json.loads(outcomes.read_text())
+
+
 def test():
     check_source()
     job = json.loads(os.environ["SHARD"])
-    if job["crate"] not in PARTS or not 0 <= job["k"] < job["n"]:
+    crate = job["crate"]
+    if (crate not in PARTS and crate not in OTHER_CRATES) or not 0 <= job["k"] < job["n"]:
         raise ValueError("Invalid shard")
+    # Backend tests invoke external programs and can legitimately run for several minutes.
+    timeout = ["--timeout=90"]
+    if crate in OTHER_CRATES:
+        timeout = ["--timeout-multiplier=4", "--minimum-test-timeout=90"]
     with tempfile.TemporaryDirectory() as directory:
         cmd = [
-            "cargo", "mutants", "-p", job["crate"], "--in-place", "--baseline=run",
+            "cargo", "mutants", "-p", crate, "--in-place", "--baseline=run",
             "--test-tool=nextest", "--cargo-arg=--locked", "--no-shuffle",
             "--sharding=round-robin", f"--shard={job['k']}/{job['n']}",
-            "--build-timeout=600", "--timeout=90", "--annotations=none",
+            "--build-timeout=600", *timeout, "--annotations=none",
             "--colors=never", "-o", directory,
         ]
         started = time.time()
+        timer = time.monotonic()
         print(f"Checking baseline and {job['size']} mutants", flush=True)
-        # cargo-mutants prints the precise location of every survivor. Keep that local.
-        result = subprocess.run(cmd, cwd=SOURCE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
-        elapsed = time.time() - started
-        if result.returncode not in (0, 2, 3):
-            raise RuntimeError(f"Baseline or tool error ({result.returncode}) in {job['crate']}")
-        data = json.loads((Path(directory) / "mutants.out/outcomes.json").read_text())
+        data = execute(cmd, Path(directory) / "mutants.out/outcomes.json", job["size"])
+        elapsed = time.monotonic() - timer
         metrics = score(job, data)
     check_source()
     report = {
@@ -140,14 +182,31 @@ def reconcile(jobs, reports, sha):
     return totals
 
 
+def read_reports(directory):
+    return [json.loads(p.read_text()) for p in directory.rglob("result.json")]
+
+
+def remaining(jobs, rows, sha):
+    if not rows:
+        raise ValueError("No completed shards in the requested run")
+    completed = [row["shard"] for row in rows]
+    reconcile([j for j in jobs if j in completed], rows, sha)
+    pending = [j for j in jobs if j not in completed]
+    if not pending:
+        raise ValueError("All shards are already complete")
+    return pending
+
+
 def report():
     jobs = json.loads(os.environ["MATRIX"])["include"]
-    rows = [json.loads(p.read_text()) for p in Path("reports").glob("*/result.json")]
+    rows = read_reports(Path("reports"))
     sha = os.environ["EMELA_SHA"]
     totals = reconcile(jobs, rows, sha)
     lines = [
         "## Emela mutation results",
         f"[Source {sha[:12]}](https://github.com/emela-lang/emela/commit/{sha})",
+        "",
+        "Only the selected mutants count towards these results.",
         "",
         "| Crate | Total | Caught | Missed | Timeout | Unviable | Noticed |",
         "|---|---:|---:|---:|---:|---:|---:|",
@@ -164,8 +223,8 @@ def report():
     lines.extend([
         "", "Noticed includes timeouts and excludes unviable mutants.",
         f"All {len(rows)} baselines passed. Every planned mutant was accounted for once.",
-        f"Worker commands took {seconds / 60:.1f} runner-minutes over {span / 60:.1f} wall minutes.",
-        "These timings include baselines and exclude job setup and final reporting.",
+        f"Accepted worker commands took {seconds / 60:.1f} runner-minutes across a span of {span / 60:.1f} minutes.",
+        "Command times include baselines. The span includes any gaps between resumed runs.",
     ])
     summary = "\n".join(lines)
     print(summary)

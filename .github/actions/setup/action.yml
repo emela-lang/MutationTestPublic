@@ -1,0 +1,18 @@
+name: Prepare the public Emela source and test tools
+description: Check out a pinned Emela commit and verify the Linux test binaries
+inputs:
+  revision:
+    description: Full SHA from emela-lang/emela
+    required: true
+runs:
+  using: composite
+  steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        repository: emela-lang/emela
+        ref: ${{ inputs.revision }}
+        path: source
+        persist-credentials: false
+    - name: Install the pinned Rust tools
+      shell: bash
+      run: bash "$GITHUB_ACTION_PATH/install.sh"

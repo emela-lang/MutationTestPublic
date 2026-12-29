@@ -154,9 +154,10 @@ def report():
     ]
     totals["Total"] = sum(totals.values(), Counter())
     for name, counts in totals.items():
-        viable = counts.total() - counts["unviable"]
+        total = sum(counts.values())
+        viable = total - counts["unviable"]
         rate = f"{1 - counts['missed'] / viable:.1%}" if viable else "n/a"
-        values = [name, counts.total(), *(counts[k] for k in CATEGORIES.values()), rate]
+        values = [name, total, *(counts[k] for k in CATEGORIES.values()), rate]
         lines.append("| " + " | ".join(map(str, values)) + " |")
     seconds = sum(row["elapsed_s"] for row in rows)
     span = max(r["started"] + r["elapsed_s"] for r in rows) - min(r["started"] for r in rows)

@@ -13,8 +13,9 @@ Open [Actions](../../actions/workflows/mutation.yml), select **Run workflow** on
 | `smoke` | Two mutants per crate on the pinned revision | 3 |
 | `frontend` | Every selected mutant in `emela-syntax`, `emela-resolve` and `emela-fmt` | 18 + 12 + 6 |
 
-The workflow runs only on manual dispatch. At most 12 test jobs run at a time on standard
-GitHub-hosted Ubuntu 24.04 x64 machines. A new run waits for the active run.
+The workflow runs only on manual dispatch. Set `parallel` to 4 (default), 8 or 12.
+The limit applies across all crates. Use 4 when other CI runs are queued.
+All jobs use standard GitHub-hosted Ubuntu 24.04 x64 machines. A new run waits for the active run.
 All checkouts disable credential persistence. The workflow asks for read-only repository contents,
 uses no custom secrets and accepts no source URL, branch or command as input.
 
@@ -38,4 +39,4 @@ fails the workflow. Missed mutants are a measurement and do not fail it.
 
 The public logs and one-day artifacts contain counts, timings and shard metadata.
 Detailed diffs and individual outcomes stay on the disposable worker.
-For local verification, run `python3 -m unittest discover -s tests -v` with Python 3.10 or later.
+For local verification, run `python3 -m unittest discover -s tests -v` with Python 3.9 or later.

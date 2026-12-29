@@ -1,5 +1,5 @@
 name: Emela compiler mutation tests
-run-name: Emela · ${{ inputs.suite }} · Ubuntu 24.04
+run-name: Emela · ${{ inputs.suite }} · up to ${{ inputs.parallel }} jobs · Ubuntu 24.04
 on:
   workflow_dispatch:
     inputs:
@@ -8,6 +8,12 @@ on:
         description: Run two mutants per crate or all mutants in the three crates
         options: [smoke, frontend]
         default: smoke
+        required: true
+      parallel:
+        type: choice
+        description: Maximum simultaneous test jobs across the selected crates
+        options: ['4', '8', '12']
+        default: '4'
         required: true
 
 permissions:
@@ -52,7 +58,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 150
     strategy:
-      max-parallel: 12
+      max-parallel: ${{ inputs.parallel == '12' && 12 || inputs.parallel == '8' && 8 || 4 }}
       fail-fast: false
       matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     steps:

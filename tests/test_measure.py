@@ -1,3 +1,9 @@
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
 import unittest
 
 from measure import CATEGORIES, fingerprint, reconcile, score, split
@@ -59,6 +65,25 @@ class Measurement(unittest.TestCase):
                         [dict(row, shard=dict(self.job, digest="other"))]):
             with self.assertRaises(ValueError):
                 reconcile([self.job], reports, "abc")
+
+    def test_report_uses_the_viable_denominator_and_keeps_timeouts_separate(self):
+        script = Path(__file__).resolve().parents[1] / "measure.py"
+        for counts, rate in [
+            (dict(caught=1, missed=1, timeout=1, unviable=1), "66.7%"),
+            (dict(caught=0, missed=0, timeout=0, unviable=4), "n/a"),
+        ]:
+            with self.subTest(counts=counts), tempfile.TemporaryDirectory() as root:
+                directory = Path(root) / "reports" / "counts-emela-fmt-0"
+                directory.mkdir(parents=True)
+                row = dict(shard=self.job, sha="abc", counts=counts, started=10, elapsed_s=60)
+                (directory / "result.json").write_text(json.dumps(row))
+                summary = Path(root) / "summary.md"
+                env = dict(os.environ, EMELA_SHA="abc", GITHUB_STEP_SUMMARY=str(summary),
+                           MATRIX=json.dumps({"include": [self.job]}))
+                subprocess.run([sys.executable, script, "report"], check=True, cwd=root,
+                               env=env, stdout=subprocess.PIPE)
+                self.assertIn(f"| Total | 4 | {' | '.join(map(str, counts.values()))} | {rate} |",
+                              summary.read_text())
 
 
 if __name__ == "__main__":

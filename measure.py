@@ -27,7 +27,13 @@ def check_source():
     head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=SOURCE, text=True)
     if head.strip() != os.environ["EMELA_SHA"]:
         raise ValueError("Unexpected Emela revision")
-    subprocess.run(["git", "diff", "--quiet", "HEAD", "--"], cwd=SOURCE, check=True)
+    changed = subprocess.check_output(["git", "diff", "--name-only", "-z", "HEAD", "--"], cwd=SOURCE)
+    if changed:
+        # Keep the source integrity check strict and avoid printing individual mutant locations.
+        paths = changed.rstrip(b"\0").split(b"\0")
+        seeds = sum(b"/proptest-regressions/" in p or p.endswith(b".proptest-regressions") for p in paths)
+        rust = sum(p.endswith(b".rs") for p in paths)
+        raise ValueError(f"Tracked files changed: {seeds} regression seeds, {rust} Rust, {len(paths)-seeds-rust} other")
 
 
 def fingerprint(names):

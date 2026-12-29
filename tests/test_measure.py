@@ -9,7 +9,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from measure import CATEGORIES, execute, fingerprint, read_reports, reconcile, remaining, score, split
+from measure import CATEGORIES, check_source, execute, fingerprint, read_reports, reconcile, remaining, score, split
 
 
 def outcome(name, summary):
@@ -63,6 +63,17 @@ class Measurement(unittest.TestCase):
             process.return_value.__enter__.return_value.wait.return_value = 1
             with self.assertRaises(RuntimeError):
                 execute(["cargo"], Path("outcomes.json"), 2)
+
+    def test_modified_inputs_always_fail_without_listing_locations(self):
+        changes = b"path/proptest-regressions/a.txt\0test.proptest-regressions\0source.rs\0Cargo.lock\0"
+        with patch.dict(os.environ, EMELA_SHA="revision"), patch("measure.subprocess.check_output") as git:
+            git.side_effect = ["revision\n", b"", "revision\n", changes, "another\n"]
+            check_source()
+            with self.assertRaisesRegex(ValueError, "2 regression seeds, 1 Rust, 1 other") as raised:
+                check_source()
+            self.assertNotIn("source.rs", str(raised.exception))
+            with self.assertRaisesRegex(ValueError, "revision"):
+                check_source()
 
     def test_reject_empty_and_duplicate_inventory(self):
         for names in ([], ["x", "x"]):

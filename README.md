@@ -1,3 +1,8 @@
+This temporary verification branch compares two runs of the same 4,000 mutations.
+In addition to aggregate results, each worker seals a short sequence of outcome codes
+for local review with the public key in this branch. No source, test log or mutation
+name is included in this file. Artifacts expire in one day.
+
 # Emela compiler mutation tests
 
 This repository measures which changes the tests of the

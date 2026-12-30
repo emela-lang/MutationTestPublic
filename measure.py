@@ -61,6 +61,10 @@ def split(crate, names, suite):
         yield dict(crate=crate, k=k, n=n, size=len(selected), digest=fingerprint(selected))
 
 
+def shard_key(shard):
+    return shard["crate"], shard["k"]
+
+
 def plan():
     check_source()
     jobs = []
@@ -75,9 +79,13 @@ def plan():
         shards = list(split(crate, names, suite))
         print(f"{crate}: {sum(s['size'] for s in shards)}/{len(names)} mutants in {len(shards)} job(s)")
         jobs.extend(shards)
-    # Interleave the crates so that the last wave is not dominated by one test suite.
+    if suite != "smoke":
+        original = json.loads(Path("results/86a7c17e2528.json").read_text())
+        expected = [r["shard"] for r in original if r["shard"]["crate"] in crates]
+        if sorted(jobs, key=shard_key) != sorted(expected, key=shard_key):
+            raise ValueError("Inventory changed from the original 4,000 mutants")
     if suite == "frontend":
-        jobs.sort(key=lambda job: job["k"] / job["n"])
+        jobs.sort(key=lambda job: (job["crate"] == "emela-syntax", job["k"] / job["n"]))
     pending = jobs
     if os.environ.get("PREVIOUS"):
         verified = read_reports(Path("previous"))
@@ -134,6 +142,17 @@ def execute(cmd, outcomes, size):
     return json.loads(outcomes.read_text())
 
 
+def seal_outcomes(shard, data):
+    # Save only the outcome codes, in canonical order, for local comparison.
+    rows = sorted(data["outcomes"][1:], key=lambda row: row["scenario"]["Mutant"]["name"])
+    codes = "".join(CATEGORIES[row["summary"]][0] for row in rows)
+    subprocess.run([
+        "openssl", "pkeyutl", "-encrypt", "-pubin", "-inkey", "verification.pub",
+        "-pkeyopt", "rsa_padding_mode:oaep", "-pkeyopt", "rsa_oaep_md:sha256",
+        "-pkeyopt", "rsa_mgf1_md:sha256", "-out", "outcomes.bin",
+    ], input=(shard["digest"] + codes).encode(), check=True)
+
+
 def test():
     check_source()
     job = json.loads(os.environ["SHARD"])
@@ -158,6 +177,7 @@ def test():
         data = execute(cmd, Path(directory) / "mutants.out/outcomes.json", job["size"])
         elapsed = time.monotonic() - timer
         metrics = score(job, data)
+        seal_outcomes(job, data)
     check_source()
     report = {
         "sha": os.environ["EMELA_SHA"], "shard": job,

@@ -230,7 +230,7 @@ def report():
     totals = reconcile(jobs, rows, sha)
     lines = [
         "## Emela mutation results",
-        f"[Source {sha[:12]}](https://github.com/emela-lang/emela/commit/{sha})",
+        f"[Source {sha[:12]}](https://github.com/Nyanziba/emela/commit/{sha})",
         "",
         "Only the selected mutants count towards these results.",
         "",
